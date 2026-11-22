@@ -82,7 +82,7 @@ require('Header.php');
 												if($row['new_id_admin']!=null or $row['new_id_admin']!=""){
 													$row["distance"] = $row['new_distance_admin'];
 												}
-												else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+												else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 													$row["distance"] = $row['new_distance_district'];
 												}		
 												$allocation = $allocation + (float)$row["quantity"];

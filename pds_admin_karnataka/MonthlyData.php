@@ -633,7 +633,7 @@ require('Header.php');
 	document.getElementById('downloadCSV').addEventListener('click', async function() {
 		try {
 			var month = document.getElementById("month").value;
-			const csvResponse = await fetch('api/DownloadOptimalData.php?format=csv&month='+month);
+			const csvResponse = await fetch('api/DownloadOptimalData.php?format=csv&source=rollout&month='+month);
 			const csvBlob = await csvResponse.blob();
 			downloadFile(csvBlob, 'Downloaded_CSV.csv');
 		} catch (error) {
@@ -645,7 +645,7 @@ require('Header.php');
 	document.getElementById('downloadXLSX').addEventListener('click', async function() {
 		try {
 			var month = document.getElementById("month").value;
-			const excelResponse = await fetch('api/DownloadOptimalData.php?format=xlsx&month='+month);
+			const excelResponse = await fetch('api/DownloadOptimalData.php?format=xlsx&source=rollout&month='+month);
 			const excelBlob = await excelResponse.blob();
 			downloadFile(excelBlob, 'Downloaded_Excel.xlsx');
 		} catch (error) {
@@ -657,7 +657,7 @@ require('Header.php');
 	document.getElementById('downloadPDF').addEventListener('click', async function() {
 		try {
 			var month = document.getElementById("month").value;			
-			const pdfResponse = await fetch('api/DownloadOptimalData.php?format=pdf&month='+month);
+			const pdfResponse = await fetch('api/DownloadOptimalData.php?format=pdf&source=rollout&month='+month);
 			const pdfBlob = await pdfResponse.blob();
 
 			const url = window.URL.createObjectURL(pdfBlob);

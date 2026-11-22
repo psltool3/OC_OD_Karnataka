@@ -1,45 +1,65 @@
 <?php
 
-require('../util/Connection.php');
+ob_start();
+ini_set('display_errors', '0');
+ini_set('memory_limit', '1G');
+require('../util/SessionCheck.php');
+if (!isset($_SESSION['user'])) {
+    exit;
+}
 require '../vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
-$month = "";
-	$query = "SELECT * FROM optimised_table_leg1 ORDER BY last_updated DESC LIMIT 1";
-	$result = mysqli_query($con,$query);
-$response = array();
-	while($row = mysqli_fetch_array($result))
-	{
-		$month = $row["month"];
-		$year = $row["year"];
-	}
-
-
 // Check if format is specified in GET request
 if (isset($_GET['format'])) {
-    $format = $_GET['format'];
-	$district = $_GET['district'];
+    $format = strtolower(trim($_GET['format']));
+	$district = trim($_GET['district'] ?? '');
+	$isRollout = strtolower(trim($_GET['source'] ?? '')) === 'rollout';
     
     #$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","new_id_district","reason_district","new_distance_district","approve_district","approve_admin","reason_admin","new_id_admin","new_distance_admin"];
-	$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_block","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_block","to_lat","to_long","commodity","quantity","distance","status","approve_district","new_id_admin","reason_admin","new_distance_admin"];
-	$columns_pdf = ["scenario","from","from_id","from_name","from_district","from_block","from_lat","from_long","to","to_id","to_name","to_district","to_block","to_lat","to_long","commodity","quantity","distance","status","approve_district","new_id_admin","reason_admin","new_distance_admin"];
+	$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_block","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_block","to_lat","to_long","commodity","quantity","distance","approve_district","new_id_admin","reason_admin","new_distance_admin","Remarks"];
+	$columns_pdf = array_values(array_diff($columns, ['from_state', 'to_state']));
+	if ($isRollout || isset($_GET['month'])) {
+		$columns[] = 'status';
+		$columns_pdf[] = 'status';
+	}
 
-    $query = "SELECT * FROM optimised_table_leg1 WHERE month='$month' AND year='$year'";
+	$query = 'SELECT id FROM optimised_table_leg1';
+	$monthParam = trim($_GET['month'] ?? '');
+	if ($monthParam !== '' || $isRollout) {
+		$period = explode('_', $monthParam, 2);
+		if (count($period) !== 2 || trim($period[0]) === '' || !ctype_digit($period[1])) {
+			http_response_code(400);
+			exit('Please select a month and year.');
+		}
+		$month = mysqli_real_escape_string($con, $period[0]);
+		$year = mysqli_real_escape_string($con, $period[1]);
+		$query .= " WHERE month='$month' AND year='$year'";
+	}
+	$query .= ' ORDER BY last_updated DESC LIMIT 1';
 	$result = mysqli_query($con,$query);
-	$numrow = mysqli_num_rows($result);
-	$id = "";
-	if($numrow>0){
-		$row = mysqli_fetch_assoc($result);
-		$id = $row['id'];
+	$id = mysqli_fetch_assoc($result)['id'] ?? '';
+	if (!preg_match('/^[A-Za-z0-9_]+$/D', $id)) {
+		http_response_code(404);
+		exit('No optimised Leg 1 data is available for this download.');
 	}
 
 	$tablename = "optimiseddata_leg1_".$id;
-	if($district!="" and $district!="all"){
-		$query = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND approve_admin='yes'";
-	} else {
-		$query = "SELECT * FROM ".$tablename." WHERE approve_admin='yes'";
+	$conditions = [];
+	if ($isRollout) {
+		$conditions[] = "status='implemented' AND approve_admin='yes'";
+	} elseif ($monthParam !== '') {
+		$conditions[] = "approve_admin='yes'";
+	}
+	if ($district !== '' && strcasecmp($district, 'all') !== 0) {
+		$district = mysqli_real_escape_string($con, $district);
+		$conditions[] = "to_district='$district'";
+	}
+	$query = "SELECT * FROM `$tablename`";
+	if ($conditions) {
+		$query .= ' WHERE ' . implode(' AND ', $conditions);
 	}
     $result = mysqli_query($con,$query);
     $numrows = mysqli_num_rows($result);
@@ -84,7 +104,7 @@ if (isset($_GET['format'])) {
 				$row["from_name"] = $row['new_name_admin'];
 				$row["distance"] = $row['new_distance_admin'];
 			}
-			else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+			else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 				$new_id = $row['new_id_district'];
 				$query_warehouse = "SELECT latitude,longitude,district FROM fci_leg1_".$id." WHERE id='$new_id'";
 				$result_warehouse = mysqli_query($con,$query_warehouse);
@@ -112,13 +132,14 @@ if (isset($_GET['format'])) {
 				isset($row["status"]) && strtolower(trim($row["status"])) === 'implemented'
 			);
 			$row["status"] = $isImplemented ? 'Implemented' : 'Not Implemented';
+			$row['Remarks'] = ($row['reason_admin'] ?? '') !== '' ? $row['reason_admin'] : ($row['reason_district'] ?? '');
             $temp = array();
 			$temp_pdf = array();
             for($i=0;$i<count($columns);$i++){
-                array_push($temp,$row[$columns[$i]]);
+                array_push($temp,$row[$columns[$i]] ?? '');
             }
             for($i=0;$i<count($columns_pdf);$i++){
-                array_push($temp_pdf,$row[$columns_pdf[$i]]);
+                array_push($temp_pdf,$row[$columns_pdf[$i]] ?? '');
             }
             array_push($tableData,$temp);
             array_push($tableData_pdf,$temp_pdf);
@@ -126,7 +147,8 @@ if (isset($_GET['format'])) {
     }
     
     // Filename for the downloaded file
-    $filename = 'table_data';
+    $filename = ($isRollout ? 'Rollout_Plan_leg1_' : 'Optimised_Data_Leg1_') . date('Y-m-d');
+    ob_clean();
 
     // Set headers for the chosen format
     switch ($format) {
@@ -160,7 +182,11 @@ if (isset($_GET['format'])) {
             }
 
 
-            header('Content-Type: application/vnd.ms-excel');
+            $lastColumn = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex(count($columns));
+            $sheet->getStyle('A1:' . $lastColumn . '1')->getFont()->setBold(true);
+            $sheet->getStyle('A1:' . $lastColumn . count($tableData))->getAlignment()->setWrapText(true);
+
+            header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
             header('Content-Disposition: attachment;filename="' . $filename . '.xlsx"');
             header('Cache-Control: max-age=0');
 
@@ -178,13 +204,11 @@ if (isset($_GET['format'])) {
                         $wmax = ($w - 2 * $this->cMargin) * 1000 / $this->FontSize;
                         $s = str_replace("", '', (string)$txt);
                         $nb = strlen($s);
-                        if ($nb > 0 && $s[$nb - 1] == "
-") $nb--;
+                        if ($nb > 0 && $s[$nb - 1] == "\n") $nb--;
                         $sep = -1; $i = 0; $j = 0; $l = 0; $nl = 1;
                         while ($i < $nb) {
                             $c = $s[$i];
-                            if ($c == "
-") {
+                            if ($c == "\n") {
                                 $i++; $sep = -1; $j = $i; $l = 0; $nl++; continue;
                             }
                             if ($c == ' ') $sep = $i;
@@ -242,26 +266,25 @@ if (isset($_GET['format'])) {
             $pageWidth = $pdf->GetPageWidth() - 10;
             $lineHeight = 3.2;
             
-            $numCols = count($tableData[0]);
-            $colWidths = [];
-            for ($i = 0; $i < $numCols; $i++) {
-                $colWidths[] = $pageWidth / $numCols;
-            }
+            $weights = ['from_name' => 1.5, 'to_name' => 1.5, 'reason_admin' => 1.5, 'Remarks' => 2.5];
+            $colWidths = array_map(function ($column) use ($weights) { return $weights[$column] ?? 1; }, $columns_pdf);
+            $totalWeight = array_sum($colWidths);
+            $colWidths = array_map(function ($weight) use ($pageWidth, $totalWeight) { return $weight * $pageWidth / $totalWeight; }, $colWidths);
             
             $pdf->SetFont('Arial', 'B', 5.5);
-            $pdf->drawRow($tableData[0], $colWidths, $lineHeight, true);
+            $pdf->drawRow($tableData_pdf[0], $colWidths, $lineHeight, true);
             $pdf->SetFont('Arial', '', 5);
             $pageHeight = $pdf->GetPageHeight();
             $bottomMargin = 10;
-            for ($i = 1; $i < count($tableData); $i++) {
-                $nextHeight = $pdf->rowHeight($tableData[$i], $colWidths, $lineHeight);
+            for ($i = 1; $i < count($tableData_pdf); $i++) {
+                $nextHeight = $pdf->rowHeight($tableData_pdf[$i], $colWidths, $lineHeight);
                 if ($pdf->GetY() + $nextHeight > $pageHeight - $bottomMargin) {
                     $pdf->AddPage();
                     $pdf->SetFont('Arial', 'B', 5.5);
-                    $pdf->drawRow($tableData[0], $colWidths, $lineHeight, true);
+                    $pdf->drawRow($tableData_pdf[0], $colWidths, $lineHeight, true);
                     $pdf->SetFont('Arial', '', 5);
                 }
-                $pdf->drawRow($tableData[$i], $colWidths, $lineHeight);
+                $pdf->drawRow($tableData_pdf[$i], $colWidths, $lineHeight);
             }
             header('Content-Type: application/pdf');
             header('Content-Disposition: attachment; filename="' . $filename . '.pdf"');

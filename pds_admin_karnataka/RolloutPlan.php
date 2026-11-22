@@ -136,7 +136,7 @@ require('Header.php');
 							</br></br>
 								<div style="float:right">
 									<button id="downloadCSV" class="btn btn-warning" style="margin-bottom: 10px;" type="button">Download CSV</button>
-									<button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button>
+									<!-- <button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button> -->
 								    <button id="downloadPDF" class="btn btn-danger" style="margin-bottom: 10px;" type="button">Download PDF</button>
 <!--<a href="OptimisedDataLeg2.php"><button class="btn btn-info" style="margin-bottom: 10px;" type="button">Previous Data</button></a>-->
 								</div>
@@ -284,9 +284,10 @@ require('Header.php');
 		try {
 			var month = document.getElementById("month").value;
 			var district = document.getElementById("district").value;
-			const csvResponse = await fetch('api/DownloadOptimalData.php?format=csv&month=' + month + "&district=" + district);
+			const csvResponse = await fetch('api/DownloadRolloutPlan.php?format=csv&month=' + encodeURIComponent(month) + "&district=" + encodeURIComponent(district));
+			if (!csvResponse.ok) throw new Error(await csvResponse.text());
 			const csvBlob = await csvResponse.blob();
-			downloadFile(csvBlob, 'Rollout_Plan_' + getDateString() + '.csv');
+			downloadFile(csvBlob, 'Rollout_Plan_leg2_' + getDateString() + '.csv');
 		} catch (error) {
 			console.error('Error downloading CSV file:', error);
 		}
@@ -296,38 +297,42 @@ require('Header.php');
 			try {
 				var month = document.getElementById("month").value;
 				var district = document.getElementById("district").value;
-				const csvResponse = await fetch('api/DownloadOptimalData.php?format=pdf&month=' + month + "&district=" + district);
+				const csvResponse = await fetch('api/DownloadRolloutPlan.php?format=pdf&month=' + encodeURIComponent(month) + "&district=" + encodeURIComponent(district));
+				if (!csvResponse.ok) throw new Error(await csvResponse.text());
 				const csvBlob = await csvResponse.blob();
-				downloadFile(csvBlob, 'Rollout_Plan_' + getDateString() + '.pdf');
+				downloadFile(csvBlob, 'Rollout_Plan_leg2_' + getDateString() + '.pdf');
 			} catch (error) {
 				console.error('Error downloading PDF file:', error);
 			}
 		});
 
 	// Event listener for downloading XLSX
-	document.getElementById('downloadXLSX').addEventListener('click', async function() {
-		try {
-			var month = document.getElementById("month").value;
-			var district = document.getElementById("district").value;
-			const excelResponse = await fetch('api/DownloadOptimalData.php?format=xlsx&month=' + month + "&district=" + district);
-			const excelBlob = await excelResponse.blob();
-			downloadFile(excelBlob, 'Rollout_Plan_' + getDateString() + '.xlsx');
-		} catch (error) {
-			console.error('Error downloading XLSX file:', error);
-		}
-	});
+	if (document.getElementById('downloadXLSX')) {
+		document.getElementById('downloadXLSX').addEventListener('click', async function() {
+			try {
+				var month = document.getElementById("month").value;
+				var district = document.getElementById("district").value;
+				const excelResponse = await fetch('api/DownloadRolloutPlan.php?format=xlsx&month=' + encodeURIComponent(month) + "&district=" + encodeURIComponent(district));
+				if (!excelResponse.ok) throw new Error(await excelResponse.text());
+				const excelBlob = await excelResponse.blob();
+				downloadFile(excelBlob, 'Rollout_Plan_leg2_' + getDateString() + '.xlsx');
+			} catch (error) {
+				console.error('Error downloading XLSX file:', error);
+			}
+		});
+	}
 
 	// Event listener for downloading PDF
 	/*document.getElementById('downloadPDF').addEventListener('click', async function() {
 		try {
 			var month = document.getElementById("month").value;			
-			const pdfResponse = await fetch('api/DownloadOptimalData.php?format=pdf&month='+month);
+			const pdfResponse = await fetch('api/DownloadRolloutPlan.php?format=pdf&month='+month);
 			const pdfBlob = await pdfResponse.blob();
 
 			const url = window.URL.createObjectURL(pdfBlob);
 			const link = document.createElement('a');
 			link.href = url;
-			link.download = 'Rollout_Plan_' + getDateString() + '.pdf';
+			link.download = 'Rollout_Plan_leg2_' + getDateString() + '.pdf';
 			link.click();
 			window.URL.revokeObjectURL(url);
 		} catch (error) {

@@ -64,12 +64,12 @@ foreach ($_POST as $key => $value) {
 	// }
 	
 	if($value=="yes"){
-		$query = "UPDATE " . $tablename . " SET approve_admin='yes' WHERE from_id='$fromid' AND to_id='$toid' AND commodity='$commodity'";
+		$query = "UPDATE " . $tablename . " SET approve_admin='yes', district_change_approve='yes' WHERE from_id='$fromid' AND to_id='$toid' AND commodity='$commodity'";
 		writeLog("User ->" ." Save Data | approve admin change yes ->". $_SESSION['user'] . "| " . $fromid . " - " . $toid . " - ". $commodity);
 	}
 	else if($value=="same"){
-		$query = "UPDATE " . $tablename . " SET approve_admin='no' WHERE from_id='$fromid' AND to_id='$toid' AND commodity='$commodity'";
-		writeLog("User ->" ." Save Data | approve admin change no ->". $_SESSION['user'] . "| " . $fromid . " - " . $toid . " - ". $commodity);
+		$query = "UPDATE " . $tablename . " SET approve_admin='yes', district_change_approve='no', new_id_admin='', new_name_admin='', new_distance_admin='', reason_admin='' WHERE from_id='$fromid' AND to_id='$toid' AND commodity='$commodity'";
+		writeLog("User ->" ." Save Data | keep system generated, reviewed ->". $_SESSION['user'] . "| " . $fromid . " - " . $toid . " - ". $commodity);
 	}
 	else if($value=="no"){
 		// this case will not fall as we have check for this in js

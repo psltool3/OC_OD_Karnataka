@@ -136,7 +136,7 @@ require('Header.php');
 							</br></br>
 								<div style="float:right">
 									<button id="downloadCSV" class="btn btn-warning" style="margin-bottom: 10px;" type="button">Download CSV</button>
-									<button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button>
+									<!-- <button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button> -->
 									<button id="downloadPDF" class="btn btn-danger" style="margin-bottom: 10px;" type="button">Download PDF</button>
 									<!--<a href="OptimisedDataAllLeg1.php"><button class="btn btn-info" style="margin-bottom: 10px;" type="button">Previous Data</button></a>-->
 									</br>
@@ -283,7 +283,8 @@ require('Header.php');
 		try {
 			var month = document.getElementById("month").value;
 			var district = document.getElementById("district").value;
-			const csvResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=csv&month=' + month + "&district=" + district);
+			const csvResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=csv&source=rollout&month=' + encodeURIComponent(month) + "&district=" + encodeURIComponent(district));
+			if (!csvResponse.ok) throw new Error(await csvResponse.text());
 			const csvBlob = await csvResponse.blob();
 			downloadFile(csvBlob, 'Rollout_Plan_' + getDateString() + '.csv');
 		} catch (error) {
@@ -292,23 +293,27 @@ require('Header.php');
 	});
 
 	// Event listener for downloading XLSX
+	if (document.getElementById('downloadXLSX')) {
 	document.getElementById('downloadXLSX').addEventListener('click', async function() {
 		try {
 			var month = document.getElementById("month").value;
 			var district = document.getElementById("district").value;
-			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=xlsx&month=' + month + "&district=" + district);
+			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=xlsx&source=rollout&month=' + encodeURIComponent(month) + "&district=" + encodeURIComponent(district));
+			if (!excelResponse.ok) throw new Error(await excelResponse.text());
 			const excelBlob = await excelResponse.blob();
 			downloadFile(excelBlob, 'Rollout_Plan_' + getDateString() + '.xlsx');
 		} catch (error) {
 			console.error('Error downloading XLSX file:', error);
 		}
 	});
+	}
 	
 	document.getElementById('downloadPDF').addEventListener('click', async function() {
 		try {
 			var month = document.getElementById("month").value;
 			var district = document.getElementById("district").value;
-			const csvResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=pdf&month=' + month + "&district=" + district);
+			const csvResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=pdf&source=rollout&month=' + encodeURIComponent(month) + "&district=" + encodeURIComponent(district));
+			if (!csvResponse.ok) throw new Error(await csvResponse.text());
 			const csvBlob = await csvResponse.blob();
 			downloadFile(csvBlob, 'Rollout_Plan_' + getDateString() + '.pdf');
 		} catch (error) {

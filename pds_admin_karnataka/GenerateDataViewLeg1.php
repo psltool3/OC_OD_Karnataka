@@ -58,7 +58,7 @@ while($row = mysqli_fetch_assoc($result))
 	if($row['new_id_admin']!=null or $row['new_id_admin']!=""){
 		$row["distance"] = $row['new_distance_admin'];
 	}
-	else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+	else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 		$row["distance"] = $row['new_distance_district'];
 	}		
 	$allocation = $allocation + (float)$row["quantity"];
@@ -92,7 +92,7 @@ if($leg_id!=""){
 		if($row['new_id_admin']!=null or $row['new_id_admin']!=""){
 			$row["distance"] = $row['new_distance_admin'];
 		}
-		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 			$row["distance"] = $row['new_distance_district'];
 		}		
 		$allocation1 = $allocation1 + (float)$row["quantity"];
@@ -128,7 +128,7 @@ while($row = mysqli_fetch_array($result))
 		$row["from_name"] = $row['new_name_admin'];
 		$row["distance"] = $row['new_distance_admin'];
 	}
-	else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+	else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 	
 		$id = $row['new_id_district'];
 		$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$id'";
@@ -170,7 +170,7 @@ if($tablename!=$tablename1){
 			$row["from_name"] = $row['new_name_admin'];
 			$row["distance"] = $row['new_distance_admin'];
 		}
-		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 		
 			$id = $row['new_id_district'];
 			$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$id'";

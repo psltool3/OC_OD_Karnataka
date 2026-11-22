@@ -62,9 +62,11 @@
 							<li>
 								<a href="SendEmail.php"> <span class="xn-text">Send Email</span></a>
 							</li>
+							<!--
 							<li>
 								<a href="Timer.php"> <span class="xn-text">Edit Deadline</span></a>
 							</li>
+							-->
 						</ul>
 					</li>
 					

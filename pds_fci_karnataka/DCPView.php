@@ -40,7 +40,7 @@ $tablename = "dcp_".$id;
                                 </div>
 								<div style="float:right" style="margin:10px">
 									<button id="downloadCSV" class="btn btn-warning" style="margin-bottom: 10px;" type="button">Download CSV</button>
-									<button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button>
+									<!-- <button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button> -->
 								</div>
                                 <div class="panel-body">
                                  <div class="table-responsive">
@@ -142,6 +142,7 @@ $tablename = "dcp_".$id;
 		});
 
 		// Event listener for downloading XLSX
+		if (document.getElementById('downloadXLSX')) {
 		document.getElementById('downloadXLSX').addEventListener('click', async function() {
 			try {
 				var tableName = '<?php echo $tablename ?>';
@@ -152,9 +153,10 @@ $tablename = "dcp_".$id;
 				console.error('Error downloading XLSX file:', error);
 			}
 		});
+		}
 
 		// Event listener for downloading PDF
-		document.getElementById('downloadPDF').addEventListener('click', async function() {
+		document.getElementById('downloadPDF')?.addEventListener('click', async function() {
 			try {
 				var tableName = '<?php echo $tablename ?>';	
 				const pdfResponse = await fetch('api/DownloadOptimalDataDCP.php?format=pdf&tableName='+tableName);

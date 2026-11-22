@@ -80,7 +80,7 @@ if ($result && $result->num_rows > 0 && $result_leg1 && $result_leg1->num_rows >
 			$row["from_name"] = $row['new_name_admin'];
 			$row["distance"] = $row['new_distance_admin'];
 		}
-		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 			$id = $row['new_id_district'];
 			$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$id'";
 			$result_warehouse = mysqli_query($con,$query_warehouse);
@@ -121,7 +121,7 @@ if ($result && $result->num_rows > 0 && $result_leg1 && $result_leg1->num_rows >
 			$row["from_name"] = $row['new_name_admin'];
 			$row["distance"] = $row['new_distance_admin'];
 		}
-		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 			$id = $row['new_id_district'];
 			$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$id'";
 			$result_warehouse = mysqli_query($con,$query_warehouse);
@@ -164,7 +164,7 @@ if ($result && $result->num_rows > 0 && $result_leg1 && $result_leg1->num_rows >
 			$row["from_name"] = $row['new_name_admin'];
 			$row["distance"] = $row['new_distance_admin'];
 		}
-		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 			$id = $row['new_id_district'];
 			$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$id'";
 			$result_warehouse = mysqli_query($con,$query_warehouse);
@@ -262,7 +262,7 @@ if ($result && $result->num_rows > 0) {
 			$row["from_name"] = $row['new_name_admin'];
 			$row["distance"] = $row['new_distance_admin'];
 		}
-		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 			$new_id = $row['new_id_district'];
 			$query_warehouse = "SELECT latitude,longitude,district FROM warehouse_leg1_".$id." WHERE id='$new_id'";
 			$result_warehouse = mysqli_query($con,$query_warehouse);
@@ -304,7 +304,7 @@ if ($result && $result->num_rows > 0) {
 			$row["from_name"] = $row['new_name_admin'];
 			$row["distance"] = $row['new_distance_admin'];
 		}
-		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
+		else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes" and ($row['district_change_approve'] ?? '') !== 'no'){
 			$new_id = $row['new_id_district'];
 			$query_warehouse = "SELECT latitude,longitude,district FROM warehouse_leg1_".$id." WHERE id='$new_id'";
 			$result_warehouse = mysqli_query($con,$query_warehouse);

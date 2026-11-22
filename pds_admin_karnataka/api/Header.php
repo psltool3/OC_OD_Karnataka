@@ -160,9 +160,11 @@
 				<li>
 					<a href="../SendMessage.php" style="padding-left:0px"><span class="xn-text" style="font-family:sans-serif;font-weight:italic;font-size:16px;">Send Message</span></a>
 				</li>
+				<!--
 				<li>
 					<a href="../Timer.php" style="padding-left:0px"><span class="xn-text" style="font-family:sans-serif;font-weight:italic;font-size:16px;">Edit Deadline</span></a>
 				</li>
+				-->
 				<li style="margin-bottom: 60px;">
 					<a style="padding-left:0px"><span class="xn-text" style="font-family:sans-serif;font-weight:italic;font-size:16px;">Version V.1</span></a>
 				</li>
@@ -186,8 +188,8 @@
 			<h1 id="error-message"></h1>
 			
 			 <script>
-			// Function to display error message after 10 seconds
+			// Show the upload status before listing detected errors.
 			setTimeout(function() {
-				document.getElementById("error-message").innerHTML = "You Have Following Error :";
-			}, 5000); // 10 seconds delay
+				document.getElementById("error-message").innerHTML = "Data is being loaded, Errors that are being detected are shown below";
+			}, 5000); // 5 seconds delay
 		</script>
