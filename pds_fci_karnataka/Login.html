@@ -21,11 +21,13 @@
     var captcha;
     function generateCaptcha() {
       document.getElementById("captchainput").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("username").value = "";
       captcha = document.getElementById("image");
       var uniquechar = "";
       const randomchar =
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-      for (let i = 1; i < 5; i++) {
+      for (let i = 0; i < 6; i++) {
         uniquechar += randomchar.charAt(Math.random() * randomchar.length);
       }
       captcha.innerHTML = uniquechar;
@@ -84,8 +86,18 @@
           console.log("Error fetching CSRF token:", err);
         });
     }
-    // Call the function when the page loads
-    window.onload = injectCSRFToken;
+    function initPage() {
+      injectCSRFToken();
+      generateCaptcha();
+    }
+
+    window.onload = initPage;
+
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) {
+        initPage();
+      }
+    });
   </script>
   <style>
     #image {
@@ -215,9 +227,6 @@
     </div>
   </div>
 
-  <script>
-    generateCaptcha();
-  </script>
 </body>
 
 </html>

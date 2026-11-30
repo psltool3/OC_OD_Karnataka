@@ -14,6 +14,7 @@ while($row = mysqli_fetch_array($result))
 
 
 $tablename = "optimiseddata_leg1_".$id;
+$fci_table = "fci_leg1_".$id;
 
 
 foreach ($_POST as $key => $value) {	
@@ -52,7 +53,7 @@ foreach ($_POST as $key => $value) {
 	}
 	else{
 		$name = '';
-		$query_name = "SELECT name FROM fci_leg1_".$id." WHERE id='$value'";
+		$query_name = "SELECT name FROM `".$fci_table."` WHERE id='$value'";
 		$result_name = mysqli_query($con,$query_name);
 		if($result_name && $row_name = mysqli_fetch_assoc($result_name)){
 			$name = $row_name['name'];

@@ -46,7 +46,7 @@ $tablename = "warehouse_leg1_".$target_id;
                                 </div>
 								<div style="float:right; margin:10px">
 									<button id="downloadCSV" class="btn btn-warning" style="margin-bottom: 10px;" type="button">Download CSV</button>
-									<button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button>
+									<!-- <button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button> -->
 								</div>
                                 <div class="panel-body">
                                  <div class="table-responsive">
@@ -158,7 +158,7 @@ $tablename = "warehouse_leg1_".$target_id;
 		});
 
 		// Event listener for downloading XLSX
-		document.getElementById('downloadXLSX').addEventListener('click', async function() {
+		/* document.getElementById('downloadXLSX').addEventListener('click', async function() {
 			try {
 				var tableName = '<?php echo $tablename ?>';
 				const excelResponse = await fetch('api/DownloadOptimalDataWarehouse.php?format=xlsx&tableName='+tableName);
@@ -167,7 +167,7 @@ $tablename = "warehouse_leg1_".$target_id;
 			} catch (error) {
 				console.error('Error downloading XLSX file:', error);
 			}
-		});
+		}); */
 		
 		// Functions for file download and PDF generation
 		function downloadFile(blob, fileName) {

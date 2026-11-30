@@ -18,6 +18,7 @@ while($row = mysqli_fetch_array($result))
 }
 
 $tablename = "optimiseddata_".$id;
+$warehouse_table = "warehouse_".$id;
 foreach ($_POST as $key => $value) {
 	if ($key === 'accept_all' || substr($key, -11) === '_iddistance' || substr($key, -9) === '_idreason' || substr($key, -8) === '_approve' || $value === "") {
 		if ($key !== 'accept_all' && substr($key, -8) === '_approve') {
@@ -80,7 +81,7 @@ foreach ($_POST as $key => $value) {
 		//$query = "UPDATE " . $tablename . " SET approve_admin='', new_id_admin='' WHERE from_id='$fromid' AND to_id='$toid' AND commodity='$commodity'";
 	}
 	else{
-		$query_name = "SELECT name FROM warehouse WHERE id='$value'";
+		$query_name = "SELECT name FROM `".$warehouse_table."` WHERE id='$value'";
 		$result_name = mysqli_query($con,$query_name);
 		$row_name = mysqli_fetch_assoc($result_name);
 		$name = isset($row_name['name']) ? $row_name['name'] : '';

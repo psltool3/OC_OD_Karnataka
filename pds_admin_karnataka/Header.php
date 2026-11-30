@@ -143,6 +143,9 @@ $current_page = basename($_SERVER['PHP_SELF']);
 					<a href="Userdata.php" style="padding-left:0px"><span class="xn-text" style="font-family:sans-serif;font-weight:italic;font-size:16px;">User Data</span></a>
 				</li>
 				<li>
+					<a href="Karnataka.pdf" target="_blank" rel="noopener" style="padding-left:0px"><span class="xn-text" style="font-family:sans-serif;font-weight:italic;font-size:16px;">Manual</span></a>
+				</li>
+				<li>
 					<a href="SendMessage.php" style="padding-left:0px"><span class="xn-text" style="font-family:sans-serif;font-weight:italic;font-size:16px;">Send Message</span></a>
 				</li>
 				<!--

@@ -92,7 +92,7 @@ $tablename1 = $tablename;
                                 </div>
 								<div style="float:right; margin:10px">
 									<button id="downloadCSV" class="btn btn-warning" style="margin-bottom: 10px;" type="button">Download CSV</button>
-									<button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button>
+									<!-- <button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button> -->
 								</div>
 								<div class="row" style="margin-top:30px;float:left">
 									<div class="col-md-8">
@@ -207,7 +207,7 @@ $tablename1 = $tablename;
 		});
 
 		// Event listener for downloading XLSX
-		document.getElementById('downloadXLSX').addEventListener('click', async function() {
+		/* document.getElementById('downloadXLSX').addEventListener('click', async function() {
 			try {
 				var tableName = '<?php echo $tablename ?>';
 				var tableName1 = '<?php echo $tablename1 ?>';
@@ -218,7 +218,7 @@ $tablename1 = $tablename;
 			} catch (error) {
 				console.error('Error downloading XLSX file:', error);
 			}
-		});
+		}); */
 
 		// Functions for file download
 		function downloadFile(blob, fileName) {

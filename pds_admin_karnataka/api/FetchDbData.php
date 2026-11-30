@@ -96,8 +96,10 @@ if ($result && $result->num_rows > 0) {
 		$data[] = $row;
 	}
 
-	$query_warehouse = "SELECT id from warehouse WHERE active='1'";
+	$warehouse_table = "warehouse_".$id;
+	$query_warehouse = "SELECT id FROM `".$warehouse_table."` WHERE active='1'";
 	$result_warehouse = mysqli_query($con,$query_warehouse);
+	$warehouse = array();
 	while($row_warehouse = mysqli_fetch_assoc($result_warehouse)){
 		$warehouse[] = $row_warehouse;
 	}
