@@ -125,7 +125,11 @@ while($row = mysqli_fetch_array($result))
 }
 
 $warehouse = array();
-$query_warehouse = "SELECT * from warehouse WHERE district='$district' ";
+$warehouse_table = "warehouse_6reogl7dcwzaje";
+$district_escaped = mysqli_real_escape_string($con, trim($district));
+$query_warehouse = "SELECT id FROM `".$warehouse_table."` " .
+	"WHERE LOWER(TRIM(district)) = LOWER('".$district_escaped."') " .
+	"AND active='1' ORDER BY id";
 $result_warehouse = mysqli_query($con,$query_warehouse);
 while($row_warehouse = mysqli_fetch_array($result_warehouse)){
 	$warehouse[] = $row_warehouse;

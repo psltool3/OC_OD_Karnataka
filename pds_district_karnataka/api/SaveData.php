@@ -36,6 +36,7 @@ while($row = mysqli_fetch_array($result))
 
 
 $tablename = "optimiseddata_".$id;
+$warehouse_table = "warehouse_6reogl7dcwzaje";
 
 foreach ($_POST as $key => $value) {
 	if (substr($key, -11) === '_iddistance' or substr($key, -9) === '_idreason' or $value===""){
@@ -66,7 +67,12 @@ foreach ($_POST as $key => $value) {
 		writeLog("district User ->" ." Save Data | approve district change no ->". $_SESSION['district_user'] . "| " . $fromid . " - " . $toid . " - " . $commodity);
 	}
 	else{
-		$query_name = "SELECT name FROM warehouse WHERE id='$value'";
+		$value_escaped = mysqli_real_escape_string($con, $value);
+		$district_escaped = mysqli_real_escape_string($con, trim($_SESSION['district_district']));
+		$query_name = "SELECT name FROM `".$warehouse_table."` " .
+			"WHERE id='".$value_escaped."' " .
+			"AND LOWER(TRIM(district)) = LOWER('".$district_escaped."') " .
+			"AND active='1' LIMIT 1";
 		$result_name = mysqli_query($con,$query_name);
 		$row_name = mysqli_fetch_assoc($result_name);
 		$name = isset($row_name['name']) ? $row_name['name'] : '';
