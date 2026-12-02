@@ -647,6 +647,34 @@ while($row = mysqli_fetch_array($result))
 			document.getElementById("reviewed").selectedIndex = 0;
 			fetchDataFromServer();
 		}
+
+		function resetSelect(selectId){
+			var selectInput = document.getElementById(selectId);
+			selectInput.innerHTML = '';
+			var option = document.createElement("option");
+			option.text = "Select";
+			option.value = "";
+			selectInput.appendChild(option);
+		}
+
+		function clearOptimisedDataDisplay(){
+			$('#table_body').empty();
+			resetSelect("from_id");
+			resetSelect("to_id");
+			uniqueid_array = [];
+
+			[
+				'totalids',
+				'totalidsreviewed',
+				'totalidsrequested',
+				'totalidsapproved',
+				'totalidsagreed',
+				'totalidspending',
+				'totalidsimplemented'
+			].forEach(function(cardId){
+				document.getElementById(cardId).innerHTML = '';
+			});
+		}
 		
 		function fetchDataFromServerId(){
 			var approved = document.getElementById("approved").value;
@@ -669,7 +697,8 @@ while($row = mysqli_fetch_array($result))
 				}
 			}
 			if(district=="all"){
-				district = "";
+				clearOptimisedDataDisplay();
+				return;
 			}
 			var dataString = 'approved='+ approved + '&reviewed='+ reviewed + '&month='+ month + '&district=' + district + '&fromid=' + from_id + '&toid=' + to_id;
 			if(dataString=='')
@@ -690,6 +719,10 @@ while($row = mysqli_fetch_array($result))
 					},
 					timeout: 59000,
 					success: function(result){
+						if(document.getElementById("district").value=="all"){
+							clearOptimisedDataDisplay();
+							return;
+						}
 						$('#table_body').empty();
 						uniqueid_array = [];
 						try{
@@ -824,6 +857,11 @@ while($row = mysqli_fetch_array($result))
 			var reviewed = document.getElementById("reviewed").value;
 			var district = document.getElementById("district").value;
 			var month = document.getElementById("month").value;
+
+			if(district=="all"){
+				clearOptimisedDataDisplay();
+				return;
+			}
 			
 			if(district==""){
 				district = "";
@@ -837,10 +875,6 @@ while($row = mysqli_fetch_array($result))
 					}
 				}
 			}
-			if(district=="all"){
-				district = "";
-			}
-			
 			var dataStringFromId = 'month='+ month + '&district=' + district;
 			$.ajax({
 				type: "POST",
@@ -852,6 +886,10 @@ while($row = mysqli_fetch_array($result))
 				},
 				timeout: 59000,
 				success: function(result){
+					if(document.getElementById("district").value=="all"){
+						clearOptimisedDataDisplay();
+						return;
+					}
 					try{
 						var selectInput = document.getElementById("from_id");
 						while (selectInput.options.length > 0) {
@@ -897,6 +935,10 @@ while($row = mysqli_fetch_array($result))
 				},
 				timeout: 59000,
 				success: function(result){
+					if(document.getElementById("district").value=="all"){
+						clearOptimisedDataDisplay();
+						return;
+					}
 					try{
 						var selectInput = document.getElementById("to_id");
 						while (selectInput.options.length > 0) {
@@ -933,6 +975,11 @@ while($row = mysqli_fetch_array($result))
 		function fetchCardDataFromServer(){
 			var district = document.getElementById("district").value;
 			var month = document.getElementById("month").value;
+
+			if(district=="all"){
+				clearOptimisedDataDisplay();
+				return;
+			}
 			
 			if(district==""){
 				district = "";
@@ -945,10 +992,6 @@ while($row = mysqli_fetch_array($result))
 						break;
 					}
 				}
-			}
-			
-			if(district=="all"){
-				district = "";
 			}
 			
 			var dataString = 'month='+ month + '&district=' + district;
@@ -970,6 +1013,10 @@ while($row = mysqli_fetch_array($result))
 					},
 					timeout: 59000,
 					success: function(result){
+						if(document.getElementById("district").value=="all"){
+							clearOptimisedDataDisplay();
+							return;
+						}
 						try{
 							var resultarray = JSON.parse(result);
 							var totalids = resultarray['totalids'];
