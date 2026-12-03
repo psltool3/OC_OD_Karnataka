@@ -828,11 +828,11 @@ while($row = mysqli_fetch_array($result))
 									subpart1 = subpart1 + "<td>" + newid_district + "</td><td>" + reason_district + "</td><td>" + distance_district  + approve_district_part + "</td><td></td><td></td><td></td><td></td>" + action_btn + "</tr>";
 								}
 								else{
-									if(approve_admin=="yes"){
-										var approve_admin_part = "<td><button class='btn btn-info'>Already Reviewed</button></td>";
-									}
-									else if(approve_admin=="no"){
+									if(newid_admin.length > 0 || approve_admin=="no"){
 										var approve_admin_part = "<td><button class='btn btn-danger'>Not Approved</button></td>";
+									}
+									else if(approve_admin=="yes"){
+										var approve_admin_part = "<td><button class='btn btn-info'>Already Reviewed</button></td>";
 									}
 									else{
 										var approve_admin_part = "<td><select class='form-control' onchange='enableDisable(\"" + uniqueid + "\")' id='" + uniqueid_bool + "' name='" + uniqueid_bool + "' required><option value=''>Select</option><option value='yes'>Approve District</option><option value='same'>Keep System Generated</option><option value='no'>Change ID</option></select></td>";

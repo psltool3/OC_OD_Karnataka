@@ -1505,10 +1505,10 @@ option.textContent = currentMonthValue;
 dropdown.appendChild(option);
 dropdown.options[1].selected = true;
 
-fetchApplicableMonth(currentMonthValue);
+fetchApplicableMonth(currentMonthValue, currentYear);
 
-function fetchApplicableMonth(month){
-	var datastring = "month=" + month;
+function fetchApplicableMonth(month, year){
+	var datastring = "month=" + encodeURIComponent(month) + "&year=" + encodeURIComponent(year);
 	$.ajax({
 		type: "POST",
 		url: "api/fetchTableDataAllMonth.php",
@@ -1593,13 +1593,18 @@ updateApplicableMonths();
 
 document.getElementById('month').addEventListener('change', function() {
     var selectedMonth = this.value; // Get the selected month value
-	fetchApplicableMonth(selectedMonth);
+	var selectedYear = document.getElementById('year').value;
+	fetchApplicableMonth(selectedMonth, selectedYear);
 	updateApplicableMonths();
 });
 
 var yearSelectElem = document.getElementById('year');
 if (yearSelectElem) {
-	yearSelectElem.addEventListener('change', updateApplicableMonths);
+	yearSelectElem.addEventListener('change', function() {
+		var selectedMonth = document.getElementById('month').value;
+		fetchApplicableMonth(selectedMonth, this.value);
+		updateApplicableMonths();
+	});
 }
 
 var dropdown = document.getElementById('year');
