@@ -371,7 +371,7 @@ $row["status"] = $isImplemented ? 'Implemented' : 'Not Implemented';
 function outputCSV($data) {
     $output = fopen('php://output', 'w');
     foreach ($data as $row) {
-        fputcsv($output, $row);
+        fputcsv($output, $row, ",", '"', "");
     }
     fclose($output);
 }

@@ -128,7 +128,8 @@ if (isset($_GET['format'])) {
                         $cw = &$this->CurrentFont['cw'];
                         if ($w == 0) $w = $this->w - $this->rMargin - $this->x;
                         $wmax = ($w - 2 * $this->cMargin) * 1000 / $this->FontSize;
-                        $s = str_replace("", '', (string)$txt);
+                        $s = str_replace("
+", '', (string)$txt);
                         $nb = strlen($s);
                         if ($nb > 0 && $s[$nb - 1] == "
 ") $nb--;
@@ -234,7 +235,7 @@ if (isset($_GET['format'])) {
 function outputCSV($data) {
     $output = fopen('php://output', 'w');
     foreach ($data as $row) {
-        fputcsv($output, $row);
+        fputcsv($output, $row, ",", '"', "");
     }
     fclose($output);
 }

@@ -69,8 +69,8 @@ if (password_verify($person->getPassword(), $dbHashedPassword)) {
         echo "Error : Username already exists";
     } else {
         // Insert the new user with the hashed password
-        $query1 = "INSERT INTO login (username, password, uid, role, verified) 
-                    VALUES ('".$person->getUsername()."', '".$hashedPassword."', '$uid', '".strtolower($person->getRole())."', '1')";
+        $query1 = "INSERT INTO login (username, password, uid, role, verified, token, lastlogin, permission) 
+                    VALUES ('".$person->getUsername()."', '".$hashedPassword."', '$uid', '".strtolower($person->getRole())."', '1', '', '', '')";
         mysqli_query($con, $query1);
         mysqli_close($con);
 		$filteredPost = $_POST;
