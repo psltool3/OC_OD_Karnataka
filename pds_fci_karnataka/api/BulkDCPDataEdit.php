@@ -183,7 +183,7 @@ try{
 					$DCP->setLatitude($column[$latitude]);
 					$DCP->setLongitude($column[$longitude]);
 					$DCP->setName($column[$name]);
-					$DCP->setId((int)$column[$id]);
+					$DCP->setId($column[$id]);
 					$DCP->setType($column[$type]);
 					$DCP->setDemand($column[$demand]);
 					$DCP->setDemandrice($column[$demand_rice]);
@@ -236,7 +236,7 @@ try{
 					$query_result = mysqli_query($con, $query_check);
 					$numrows = mysqli_num_rows($query_result);
 					if($numrows==0){
-						echo "Error : Error in loading data as DCP id doesn't exist : ".(int)$column[$id];
+						echo "Error : Error in loading data as FCI id doesn't exist : ".$column[$id];
 						echo "</br>";
 						$redirect = 0;
 					}

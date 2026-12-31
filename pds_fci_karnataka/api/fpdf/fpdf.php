@@ -557,6 +557,7 @@ function Link($x, $y, $w, $h, $link)
 function Text($x, $y, $txt)
 {
 	// Output a string
+	$txt = (string)$txt;
 	if(!isset($this->CurrentFont))
 		$this->Error('No font has been set');
 	$s = sprintf('BT %.2F %.2F Td (%s) Tj ET',$x*$this->k,($this->h-$y)*$this->k,$this->_escape($txt));
@@ -576,6 +577,7 @@ function AcceptPageBreak()
 function Cell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false, $link='')
 {
 	// Output a cell
+	$txt = (string)$txt;
 	$k = $this->k;
 	if($this->y+$h>$this->PageBreakTrigger && !$this->InHeader && !$this->InFooter && $this->AcceptPageBreak())
 	{
@@ -656,6 +658,7 @@ function Cell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false, $link
 function MultiCell($w, $h, $txt, $border=0, $align='J', $fill=false)
 {
 	// Output text with automatic or explicit line breaks
+	$txt = (string)$txt;
 	if(!isset($this->CurrentFont))
 		$this->Error('No font has been set');
 	$cw = &$this->CurrentFont['cw'];
@@ -771,6 +774,7 @@ function MultiCell($w, $h, $txt, $border=0, $align='J', $fill=false)
 function Write($h, $txt, $link='')
 {
 	// Output text in flowing mode
+	$txt = (string)$txt;
 	if(!isset($this->CurrentFont))
 		$this->Error('No font has been set');
 	$cw = &$this->CurrentFont['cw'];
@@ -1150,6 +1154,7 @@ protected function _loadfont($font)
 protected function _isascii($s)
 {
 	// Test if string is ASCII
+	$s = (string)$s;
 	$nb = strlen($s);
 	for($i=0;$i<$nb;$i++)
 	{
@@ -1208,6 +1213,7 @@ protected function _UTF8toUTF16($s)
 protected function _escape($s)
 {
 	// Escape special characters
+	$s = (string)$s;
 	if(strpos($s,'(')!==false || strpos($s,')')!==false || strpos($s,'\\')!==false || strpos($s,"\r")!==false)
 		return str_replace(array('\\','(',')',"\r"), array('\\\\','\\(','\\)','\\r'), $s);
 	else
@@ -1217,6 +1223,7 @@ protected function _escape($s)
 protected function _textstring($s)
 {
 	// Format a text string
+	$s = (string)$s;
 	if(!$this->_isascii($s))
 		$s = $this->_UTF8toUTF16($s);
 	return '('.$this->_escape($s).')';

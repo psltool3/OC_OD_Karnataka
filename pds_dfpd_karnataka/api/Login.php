@@ -29,6 +29,10 @@ $query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
 $result = mysqli_query($con,$query);
 $row = mysqli_fetch_assoc($result);
 
+if (empty($row)) {
+	die("Password or Username is incorrect");
+}
+
 $dbHashedPassword = $row['password'];
 if(password_verify($person->getPassword(), $dbHashedPassword)){
  if($row['role']=="dfpd"){
@@ -54,4 +58,3 @@ else{
 }
 
 ?>
-<?php require('Fullui.php');  ?>

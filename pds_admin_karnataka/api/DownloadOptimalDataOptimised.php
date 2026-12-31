@@ -62,7 +62,7 @@ if (isset($_GET['format'])) {
 			}
             $temp = array();
             for($i=0;$i<count($columns);$i++){
-               array_push($temp,$row[$columns[$i]]);
+               array_push($temp,$row[$columns[$i]] ?? '');
             }
             array_push($tableData,$temp);
         }
@@ -110,7 +110,7 @@ if (isset($_GET['format'])) {
 				}
 				$temp = array();
 				for($i=0;$i<count($columns);$i++){
-				   array_push($temp,$row[$columns[$i]]);
+				   array_push($temp,$row[$columns[$i]] ?? '');
 				}
 				array_push($tableData,$temp);
 			}

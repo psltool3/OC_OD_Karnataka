@@ -429,6 +429,10 @@ if($targetTimestamp && $currentTimestamp >= $targetTimestamp) {
 			params['ajax'] = 1;
 
 			var val = modifiedData[uniqueId]; 
+			if (value === "no" && (!val || val === "no")) {
+				alert("Please select a new warehouse ID");
+				return;
+			}
 			if (!val) {
 				alert("Please select an action (Agree or Change ID) first.");
 				return;
@@ -463,11 +467,14 @@ if($targetTimestamp && $currentTimestamp >= $targetTimestamp) {
 				success: function(response){
 					if(response.trim() === "success") {
 						alert("Saved successfully");
+						delete modifiedData[uniqueId];
+						delete modifiedReasonData[uniqueId + "_idreason"];
+						delete modifiedDistanceData[uniqueId + "_iddistance"];
+						fetchDataFromServerId();
 					} else if(response.trim() === "time_expired") {
 						alert("Time is expired. Changes cannot be saved.");
 					} else {
-						alert("Saved"); 
-						fetchDataFromServerId(); 
+						alert("Error saving data. Please try again.");
 					}
 				},
 				error: function() {
@@ -565,6 +572,10 @@ if($targetTimestamp && $currentTimestamp >= $targetTimestamp) {
 			for (var key in modifiedData) {
 				if (modifiedData.hasOwnProperty(key)) {
 					var value = modifiedData[key];
+					if (value === "no") {
+						alert("Please select a new warehouse ID");
+						return;
+					}
 					if(value!="yes" && value!=""  && value!="same"){
 						if(!modifiedReasonData.hasOwnProperty(key + "_idreason")){
 							alert("New Id " + String(value) + " Reason needs to be selected");

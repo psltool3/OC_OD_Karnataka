@@ -1521,7 +1521,18 @@ function handleStateCheckboxChange() {
 				districtdata = data.District_Name;
 
 				if (totalCapacity >=0 && totalDemand >=0 && totalinventory >=0 && totalDemandmillet >=0 && totalinventoryjowar >=0 && totalDemandjowar >=0) {
-					if (totalCapacity >= totalDemand && totalinventory>= totalDemandmillet && totalinventoryjowar>= totalDemandjowar) {
+					var overallSupply = totalCapacity + totalinventory + totalinventoryjowar;
+					var overallDemand = totalDemand + totalDemandmillet + totalDemandjowar;
+					if (overallSupply === 0 || overallDemand === 0) {
+						isStateOptimizationFeasible = false;
+						document.getElementById("result").innerHTML = "<span style='font-weight: bold; font-size: 20px; color: red;'>Optimisation can't be done.</span>";
+						document.getElementById("districtwiseCheckbox").checked = false;
+						document.getElementById("districtcheckbox").style.display = "none";
+						document.getElementById("resultdistrict").innerHTML = "";
+						document.getElementById("resultdistrict1").innerHTML = "";
+						document.getElementById("generateoptinizedplanbutton").style.display = "none";
+					}
+					else if (totalCapacity >= totalDemand && totalinventory>= totalDemandmillet && totalinventoryjowar>= totalDemandjowar) {
 						isStateOptimizationFeasible = true;
 						// document.getElementById("result").innerHTML = "Optimization can be done.";
 						document.getElementById("result").innerHTML = "<span style='font-weight: bold; font-size: 20px; color: green;'>Optimization can be done.</span>";

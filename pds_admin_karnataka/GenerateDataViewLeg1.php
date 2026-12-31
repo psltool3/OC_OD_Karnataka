@@ -64,7 +64,7 @@ while($row = mysqli_fetch_assoc($result))
 	$allocation = $allocation + (float)$row["quantity"];
 	$qkm = $qkm + (float)$row["quantity"] * (float)$row["distance"];
 }
-$averagedistanceoptimised = round($qkm_optimised/$allocation,2);
+$averagedistanceoptimised = $allocation > 0 ? round($qkm_optimised/$allocation,2) : 0;
 $qkm = round($qkm,2);
 
 
@@ -98,7 +98,7 @@ if($leg_id!=""){
 		$allocation1 = $allocation1 + (float)$row["quantity"];
 		$qkm1 = $qkm1 + (float)$row["quantity"] * (float)$row["distance"];
 	}
-	$averagedistanceoptimised1 = round($qkm1/$allocation1,2);
+	$averagedistanceoptimised1 = $allocation1 > 0 ? round($qkm1/$allocation1,2) : 0;
 	$qkm1 = round($qkm1,2);
 	
 }
@@ -212,6 +212,7 @@ function addRow($pdf, $row, $colWidth, $isHeader = false) {
 	$pdf->SetFillColor($isHeader ? 200 : 255, $isHeader ? 220 : 255, $isHeader ? 255 : 255);
 	$i = 0;
 	foreach ($row as $col) {
+		$col = (string)($col ?? '');
 		$i = $i + 1;
 		if($i==10){
 			$colWidth = $colWidth*3;
@@ -233,7 +234,7 @@ function addRow($pdf, $row, $colWidth, $isHeader = false) {
 // Add to lines
 $fontSize = 12;
 $pdf->SetFont('Arial', 'B', $fontSize);
-$text = "PDS report generated for state Karnataka and applicable month ".ucfirst($month)." and Date ".$date;
+$text = "PDS report generated for state Karnataka and applicable month ".ucfirst((string)$month)." and Date ".$date;
 $pdf->Cell(0, 10, $text, 0, 1);
 
 if($leg == 1){
@@ -253,7 +254,7 @@ $pdf->Ln();
 $pdf->Cell(40, 10, $qkm, 1);
 $pdf->Cell(40, 10, $allocation, 1);
 $pdf->Cell(50, 10, $averagedistanceoptimised, 1);
-$pdf->Cell(40, 10, $cost, 1);
+$pdf->Cell(40, 10, (string)($cost ?? ''), 1);
 $pdf->Ln();
 
 if($leg_id!="" && $leg != 1){
@@ -269,7 +270,7 @@ if($leg_id!="" && $leg != 1){
 	$pdf->Cell(40, 10, $qkm1, 1);
 	$pdf->Cell(40, 10, $allocation1, 1);
 	$pdf->Cell(50, 10, $averagedistanceoptimised1, 1);
-	$pdf->Cell(40, 10, $cost1, 1);
+	$pdf->Cell(40, 10, (string)($cost1 ?? ''), 1);
 	$pdf->Ln();
 }
 $pdf->Ln();
@@ -295,7 +296,7 @@ if($data!=null){
 			$temp["from_id"] = $data[$i]["from_id"];
 			$temp["from_name"] = $data[$i]["from_name"];
 			$temp["from_district"] = $data[$i]["from_district"];
-			$temp["from_block"] = $data[$i]["from_block"];
+			$temp["from_block"] = $data[$i]["from_block"] ?? '';
 			$temp["from_lat"] = $data[$i]["from_lat"];
 			$temp["from_long"] = $data[$i]["from_long"];
 			$temp["to"] = $data[$i]["to"];
@@ -303,13 +304,13 @@ if($data!=null){
 			$temp["to_id"] = $data[$i]["to_id"];
 			$temp["to_name"] = $data[$i]["to_name"];
 			$temp["to_district"] = $data[$i]["to_district"];
-			$temp["to_block"] = $data[$i]["to_block"];
+			$temp["to_block"] = $data[$i]["to_block"] ?? '';
 			$temp["to_lat"] = $data[$i]["to_lat"];
 			$temp["to_long"] = $data[$i]["to_long"];
 			$temp["commodity"] = $data[$i]["commodity"];
 			$temp["quantity"] = $data[$i]["quantity"];
 			$temp["distance"] = $data[$i]["distance"];
-			$temp["status"] = $data[$i]["status"];
+			$temp["status"] = $data[$i]["status"] ?? '';
 		}
 		addRow($pdf, $temp, $colWidth);
 	}
@@ -329,7 +330,7 @@ if($data1!=null){
 			$temp["from_id"] = $data1[$i]["from_id"];
 			$temp["from_name"] = $data1[$i]["from_name"];
 			$temp["from_district"] = $data1[$i]["from_district"];
-			$temp["from_block"] = $data1[$i]["from_block"];
+			$temp["from_block"] = $data1[$i]["from_block"] ?? '';
 			$temp["from_lat"] = $data1[$i]["from_lat"];
 			$temp["from_long"] = $data1[$i]["from_long"];
 			$temp["to"] = $data1[$i]["to"];
@@ -337,13 +338,13 @@ if($data1!=null){
 			$temp["to_id"] = $data1[$i]["to_id"];
 			$temp["to_name"] = $data1[$i]["to_name"];
 			$temp["to_district"] = $data1[$i]["to_district"];
-			$temp["to_block"] = $data1[$i]["to_block"];
+			$temp["to_block"] = $data1[$i]["to_block"] ?? '';
 			$temp["to_lat"] = $data1[$i]["to_lat"];
 			$temp["to_long"] = $data1[$i]["to_long"];
 			$temp["commodity"] = $data1[$i]["commodity"];
 			$temp["quantity"] = $data1[$i]["quantity"];
 			$temp["distance"] = $data1[$i]["distance"];
-			$temp["status"] = $data1[$i]["status"];
+			$temp["status"] = $data1[$i]["status"] ?? '';
 		}
 		addRow($pdf, $temp, $colWidth);
 	}

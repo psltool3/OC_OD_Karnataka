@@ -59,8 +59,10 @@ $tablename = "fps_".$id;
 												<span class="input-group-addon"><span class="fa fa-certificate"></span></span>						
 												<select class="form-control" id="district" name="district" onchange="fetchDataFromServer()">
 													<option value=''>Select</option>
+													<option value='all'>All</option>
 												</select>
 												</div>
+												<span class="help-block">All works only for download.</span>
 											</div>
 										</div>
 									</div>
@@ -210,6 +212,10 @@ $tablename = "fps_".$id;
 				}
 			}
 			
+			if(district=="all"){
+				$('#fps_table').empty();
+				return;
+			}
 			var dataString = "district=" + district + "&tablename=" + '<?php echo $tablename ?>';
 			
 			
@@ -224,6 +230,10 @@ $tablename = "fps_".$id;
 				},
 				timeout: 216000,
 				success: function(result){
+					if(districtElement.value=="all"){
+						$('#fps_table').empty();
+						return;
+					}
 					//console.log(result);
 					try{
 						$('#fps_table').empty();

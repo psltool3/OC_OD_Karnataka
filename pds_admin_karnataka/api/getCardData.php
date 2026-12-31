@@ -31,6 +31,9 @@ if ($result->num_rows == 0) {
 	$resultarray["totalidsreviewed"] = 0;
 	$resultarray["totalidsrequested"] = 0;
 	$resultarray["totalidsapproved"] = 0;
+	$resultarray["totalidsagreed"] = 0;
+	$resultarray["totalidspending"] = 0;
+	$resultarray["totalidsimplemented"] = 0;
 	echo json_encode($resultarray);
     exit();
 } 

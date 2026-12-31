@@ -629,6 +629,7 @@ require('Header.php');
 								<center style="margin-top:20px">
 									<h4><b id="result"></b></h4>
 								</center>
+								<!--
 								<div id="districtcheckbox" style="display:none">
 									<center style="margin-top:20px;">
 										<h4><b><span style="color: white;">District-wise Supply and Demand &nbsp <input type="checkbox" id="districtwiseCheckbox" onchange="handleDistrictCheckboxChange()" /></b></h4>
@@ -637,6 +638,7 @@ require('Header.php');
 										<h4><b id="resultdistrict"></b></h4>
 									</center>
 								</div>
+								-->
 							</div>
 						</div>
 					</div>
@@ -855,7 +857,7 @@ require('Header.php');
 		}
 	});
 	
-	var district_names = [];
+	// var district_names = [];
 	
 	function fetchFromDb(){
 		var applicableLength = 1;
@@ -900,13 +902,13 @@ require('Header.php');
 						});
 					}*/
 					applicableLength = Math.max(applicableLength,1);
-					document.getElementById("districtcheckbox").style.display = "none";
+					// document.getElementById("districtcheckbox").style.display = "none";
 					document.getElementById("result").innerHTML = "";
 					document.getElementById("totalFciDemand").innerHTML = "";
 					document.getElementById("totalFciSupply").innerHTML = "";
 					document.getElementById("totalFciDemand1").innerHTML = "";
 					document.getElementById("totalFciSupply1").innerHTML = "";
-					document.getElementById("districtwiseCheckbox").checked = false;
+					// document.getElementById("districtwiseCheckbox").checked = false;
 					document.getElementById("statewiseCheckbox").checked = false;
 					document.getElementById("generateoptinizedplanbutton").style.display = "none";
 
@@ -965,26 +967,26 @@ require('Header.php');
 				});			
 	}
 	
-	function handleDistrictCheckboxChange() {
-		var checkbox = document.getElementById("districtwiseCheckbox");
-		if (checkbox.checked) {
-			document.getElementById("generateoptinizedplanbutton").style.display = "";
-			if (district_names["District_Name_All"].length > 0) {
-				var concatenatedNames = district_names["District_Name_All"].join(', ');
-				document.getElementById("resultdistrict").innerHTML = "Intra district movement is infeasble- " + concatenatedNames;
-				document.getElementById("resultdistrict").style.color = "#ADFF2F"; 
-			} else {
-				document.getElementById("resultdistrict").innerHTML = "Intra scenario in every district is feasible";
-				document.getElementById("resultdistrict").style.color = "#1111BB";
-			}
-			// Increase font size and make text bold
-			document.getElementById("resultdistrict").style.fontSize = "18px";
-			document.getElementById("resultdistrict").style.fontWeight = "bold";
-		} else {
-			document.getElementById("resultdistrict").innerHTML = "";
-			document.getElementById("generateoptinizedplanbutton").style.display = "none";
-		}
-	}
+	// function handleDistrictCheckboxChange() {
+		// var checkbox = document.getElementById("districtwiseCheckbox");
+		// if (checkbox.checked) {
+			// document.getElementById("generateoptinizedplanbutton").style.display = "";
+			// if (district_names["District_Name_All"].length > 0) {
+				// var concatenatedNames = district_names["District_Name_All"].join(', ');
+				// document.getElementById("resultdistrict").innerHTML = "Intra district movement is infeasble- " + concatenatedNames;
+				// document.getElementById("resultdistrict").style.color = "#ADFF2F";
+			// } else {
+				// document.getElementById("resultdistrict").innerHTML = "Intra scenario in every district is feasible";
+				// document.getElementById("resultdistrict").style.color = "#1111BB";
+			// }
+			// // Increase font size and make text bold
+			// document.getElementById("resultdistrict").style.fontSize = "18px";
+			// document.getElementById("resultdistrict").style.fontWeight = "bold";
+		// } else {
+			// document.getElementById("resultdistrict").innerHTML = "";
+			// document.getElementById("generateoptinizedplanbutton").style.display = "none";
+		// }
+	// }
 	
 	let controller;
 	
@@ -1310,7 +1312,8 @@ function capitalizeFirstLetter(string) {
 
 function handleStateCheckboxChange() {
 	var checkbox = document.getElementById("statewiseCheckbox");
-	document.getElementById("districtwiseCheckbox").checked = false;
+	// document.getElementById("districtwiseCheckbox").checked = false;
+	document.getElementById("generateoptinizedplanbutton").style.display = "none";
 	
 	if (checkbox.checked) {
 		const formData = new FormData();
@@ -1321,7 +1324,7 @@ function handleStateCheckboxChange() {
 		})
 			.then(response => response.json())
 			.then(data => {
-				district_names = data.District_Name;
+				// district_names = data.District_Name;
 				var totalCapacity = Object.values(data.District_Capacity).reduce((acc, capacity) => acc + capacity, 0);
 				var totalCapacity1 = Object.values(data.District_Capacity1).reduce((acc, capacity) => acc + capacity, 0);
 				var totalDemand = Object.values(data.District_Demand).reduce((acc, demand) => acc + demand, 0);
@@ -1383,13 +1386,14 @@ function handleStateCheckboxChange() {
 						// document.getElementById("result").innerHTML = "Optimization can be done.";
 						document.getElementById("result").innerHTML = "<span style='font-weight: bold; font-size: 20px; color: green;'>Optimization can be done.</span>";
 
-						document.getElementById("districtcheckbox").style.display = "block";
+						// document.getElementById("districtcheckbox").style.display = "block";
+						document.getElementById("generateoptinizedplanbutton").style.display = "";
 					}
 					else {
 						// document.getElementById("result").innerHTML = "Optimiazation cannot be done infeasible solution";
 						document.getElementById("result").innerHTML = "<span style='font-weight: bold; font-size: 20px; color: red;'>Optimiazation cannot be done infeasible solution.</span>";
 
-						document.getElementById("districtcheckbox").style.display = "none";
+						// document.getElementById("districtcheckbox").style.display = "none";
 						document.getElementById("generateoptinizedplanbutton").style.display = "none";
 					}
 
@@ -1438,18 +1442,19 @@ function handleStateCheckboxChange() {
 					myChart.data = newData;
 					myChart.update();
 					if(!isOptimizationRunning) document.getElementById("processingPopup").style.display = "none";
-					if(firstStart==0){
-						if (totalCapacity >= totalDemand && totalCapacity1 >= totalDemandRice) {
-							document.getElementById("districtwiseCheckbox").checked = true;
-							handleDistrictCheckboxChange();
-						}
-						firstStart = 1;
-					}
+					// if(firstStart==0){
+						// if (totalCapacity >= totalDemand && totalCapacity1 >= totalDemandRice) {
+							// document.getElementById("districtwiseCheckbox").checked = true;
+							// handleDistrictCheckboxChange();
+						// }
+						// firstStart = 1;
+					// }
+					firstStart = 1;
 				}
 				else {
 					document.getElementById("result").innerHTML = "Optimization cannot be provided.";
 					document.getElementById("result").style.color = "red";
-					document.getElementById("districtcheckbox").style.display = "none";
+					// document.getElementById("districtcheckbox").style.display = "none";
 					if(!isOptimizationRunning) document.getElementById("processingPopup").style.display = "none";
 					document.getElementById("generateoptinizedplanbutton").style.display = "none";
 				}
@@ -1467,8 +1472,8 @@ function handleStateCheckboxChange() {
 		document.getElementById("totalFciSupply").innerHTML = "";
 		document.getElementById("totalFciDemand1").innerHTML = "";
 		document.getElementById("totalFciSupply1").innerHTML = "";
-		document.getElementById("districtwiseCheckbox").checked = false;
-		document.getElementById("districtcheckbox").style.display = "none";
+		// document.getElementById("districtwiseCheckbox").checked = false;
+		// document.getElementById("districtcheckbox").style.display = "none";
 		if(!isOptimizationRunning) document.getElementById("processingPopup").style.display = "none";
 		document.getElementById("generateoptinizedplanbutton").style.display = "none";
 	}

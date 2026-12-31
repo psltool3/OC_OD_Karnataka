@@ -662,18 +662,6 @@ while($row = mysqli_fetch_array($result))
 			resetSelect("from_id");
 			resetSelect("to_id");
 			uniqueid_array = [];
-
-			[
-				'totalids',
-				'totalidsreviewed',
-				'totalidsrequested',
-				'totalidsapproved',
-				'totalidsagreed',
-				'totalidspending',
-				'totalidsimplemented'
-			].forEach(function(cardId){
-				document.getElementById(cardId).innerHTML = '';
-			});
 		}
 		
 		function fetchDataFromServerId(){
@@ -860,6 +848,7 @@ while($row = mysqli_fetch_array($result))
 
 			if(district=="all"){
 				clearOptimisedDataDisplay();
+				fetchCardDataFromServer();
 				return;
 			}
 			
@@ -976,8 +965,7 @@ while($row = mysqli_fetch_array($result))
 			var district = document.getElementById("district").value;
 			var month = document.getElementById("month").value;
 
-			if(district=="all"){
-				clearOptimisedDataDisplay();
+			if(!month){
 				return;
 			}
 			
@@ -1013,10 +1001,6 @@ while($row = mysqli_fetch_array($result))
 					},
 					timeout: 59000,
 					success: function(result){
-						if(document.getElementById("district").value=="all"){
-							clearOptimisedDataDisplay();
-							return;
-						}
 						try{
 							var resultarray = JSON.parse(result);
 							var totalids = resultarray['totalids'];
